@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad Practica - Api con Express</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<h1>Conductores y Automoviles</h1>
+
+<section class="contenedor cajaTarea">
+    <div class="bloques">
+        <button id="boton1">Listar todos los conductores</button>
+    </div>
+    
+    <div class="bloques" id="panel1">
+    </div>
+</section>
+
+<section class="contenedor cajaTarea">
+    <div class="bloques">
+        <button id="boton2">Listar todos los autos</button>
+    </div>
+    
+    <div class="bloques" id="panel2">
+    </div>
+</section>
+
+<section class="contenedor cajaTarea">
+    <div class="bloques">
+        <label>Ingrese edad para maxima de busqueda</label><input type="number" id="edadBusqueda">
+        <button id="boton3">Listar conductores sin vehiculo</button>
+    </div>
+    
+    <div class="bloques" id="panel3">
+    </div>
+</section>
+
+<section class="contenedor cajaTarea">
+    <div class="bloques">
+        <button id="boton4">Listar conductores y autos sin asignar</button>
+    </div>
+    
+    <div class="bloques" id="panel4">
+    </div>
+</section>
+
+<section class="contenedor cajaTarea">
+    <div class="bloques">
+        <label>Ingrese patente a buscar</label><input type="string" id="patenteBusqueda">
+        <button id="boton5">Datos de conductor segun patente</button>
+    </div>
+    
+    <div class="bloques" id="panel5">
+    </div>
+</section>
+
+<a href="http://localhost:1987/auto?patente=KDTZ28">Datos de patente</a>
+
+
+<script src="./js/app.js"></script>
+</body>
+</html>

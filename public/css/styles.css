@@ -1,0 +1,92 @@
+:root
+{
+ --primario: antiquewhite;
+ --secundario:#D7E6FA;
+ --letras:#113f6b;
+ --bordes: #0b294a;
+}
+body
+    {
+    background-color: var(--primario);
+    border-color: var(--bordes);
+    color: var(--letras);
+    }
+
+fieldset{border-color: var(--bordes);}
+
+
+h1{text-align: center}
+h2{text-decoration-line: underline;}
+
+.contenedor
+    {
+        display: flex;
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+.bloques
+    {
+    flex: 1;
+    border: 4px solid;
+    border-radius: 25px;
+    padding: 25px;
+    margin: 1%;
+    width: fit-content;
+    min-width: 15%;
+    height: fit-content;
+    align-content: center;
+    }
+
+
+.historial
+    {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin: 10px;
+    padding: 10px;
+    font-size: large;
+    font-weight: bold;
+    }
+
+.historial_ligero
+    {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 15px;
+    padding: 15px;
+    font-size: x-large;
+    }      
+
+#links
+    {
+    padding: 25px;
+    margin: 25px;        
+    text-align: center;
+    font-size: x-large;
+    }
+
+.cajaFija
+    {
+    overflow-y: scroll; /* para generar un scroll al desbordarse */
+    border: 2px solid;
+    max-height: 150px; /* condicion de desboradmiento */
+    }
+
+.cajaTarea
+    {
+    background-color: var(--secundario);
+    border: 3px solid;
+    padding: 10px;
+    margin: 10px;
+    }
+
+.botonCaja
+    {
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+    }
+.boton
+    {
+    display: block;
+    margin: 0 auto;
+    }
