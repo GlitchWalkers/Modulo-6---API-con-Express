@@ -8,9 +8,9 @@ const registro =
     { nombre: "Andres", edad: 35, automoviles: []},
     { nombre: "Mario", edad: 48, automoviles: []},
     { nombre: "Felipe", edad: 33, automoviles: [{ marca: "Ford", patente: "HXJH55"}]},
-    { nombre: "", edad: "", automoviles: [{ marca: "Jeep", patente: "FFDF88"}]},
-    { nombre: "", edad: "", automoviles: [{ marca: "Suzuki", patente: "DRTS41"}]},
-    { nombre: "", edad: "", automoviles: [{ marca: "Honda", patente: "BXVZ67"}]}
+    { nombre: "No Registra Dueno", edad: "", automoviles: [{ marca: "Jeep", patente: "FFDF88"}]},
+    { nombre: "No Registra Dueno", edad: "", automoviles: [{ marca: "Suzuki", patente: "DRTS41"}]},
+    { nombre: "No Registra Dueno", edad: "", automoviles: [{ marca: "Honda", patente: "BXVZ67"}]}
     ];
 
 const express = require("express");
@@ -60,7 +60,7 @@ app.get("/solitos", (req, res) =>
         if (conductor.automoviles.length === 0)
             {sinAuto.push(conductor);};
 
-        if (conductor.nombre == "")
+        if (conductor.nombre == "No Registra Dueno")
             {autoSolo.push(conductor.automoviles);};
         });
     const aux = [sinAuto,autoSolo];

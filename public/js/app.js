@@ -10,7 +10,7 @@ async function listarChoferes ()
     informacion.sort();
     informacion.forEach(nombre => 
         {
-        if (nombre !== "")
+        if (nombre !== "No Registra Dueno")
             {
             panel1.innerHTML += `- <b>${nombre}</b> <br>`;          
             };        
@@ -80,38 +80,59 @@ async function listarSolitos ()
         });/* depende de la informacion entregada por el GET los ciclos y el poder usar directo las posiicones 0 y 1*/
     };
 
-const botonBuscarPatente = document.getElementById("boton5");
+const botonBuscarInicioPatente = document.getElementById("boton5");
 const panel5 = document.getElementById("panel5");
+botonBuscarInicioPatente.addEventListener("click", () => buscarInicioPatente());
+
+async function buscarInicioPatente ()
+    {
+    const temp = document.getElementById("inicioPatenteBusqueda").value;
+    const patente = temp.toUpperCase();
+    panel5.innerHTML = `Datos del Conductor: <br>`;
+    
+    if (patente.length == 1)
+    {
+        const respuesta = await fetch(`http://localhost:1987/auto?iniciopatente=${patente}`);
+        const informacion = await respuesta.json();
+        console.log(informacion);
+        if (informacion.length === 0)
+            {panel5.innerHTML += "No se ecnontrador datos"}
+        else
+            {
+            informacion.forEach(pos => {
+                pos.automoviles.forEach(auto => {
+                panel5.innerHTML += `${auto.marca} Patente ${auto.patente} conductor ${pos.nombre} <br>`
+                    });
+                    });
+            };
+    }
+    else
+        {panel5.innerHTML += `Ingrese solo el inicio de la pantente. ${patente} No es una entrada valida`};
+    };
+
+const botonBuscarPatente = document.getElementById("boton6");
+const panel6 = document.getElementById("panel6");
 botonBuscarPatente.addEventListener("click", () => buscarPatente());
 
 async function buscarPatente ()
     {
     const temp = document.getElementById("patenteBusqueda").value;
     const patente = temp.toUpperCase();
-    panel5.innerHTML = `Datos del Conductor: <br>`;
+    panel6.innerHTML = `Datos del Conductor: <br>`;
     
-    if (patente.length == 1)
-    {
-    const respuesta = await fetch(`http://localhost:1987/auto?iniciopatente=${patente}`);
-    const informacion = await respuesta.json();
-    console.log(informacion);
-    informacion.forEach(pos =>
-        {
-        panel5.innerHTML += `${pos.automoviles[0].marca} Patente ${pos.automoviles[0].patente} conductor ${pos.nombre} <br>`
-        });
-    }
-    else
-    {
     const respuesta = await fetch(`http://localhost:1987/auto?patente=${patente}`);
     const informacion = await respuesta.json();
-    if (informacion.length === 0) {panel5.innerHTML += "No se ecnontrador datos"}
+    if (informacion.length === 0)
+        {panel6.innerHTML += `No se ecnontrador datos para ${patente}`}
     else
         {
         console.log(informacion);
-        informacion.forEach(pos =>
-        {
-        panel5.innerHTML += `${pos.automoviles[0].marca} Patente ${pos.automoviles[0].patente} conductor ${pos.nombre} <br>`
-        });
-        }
-    };
+
+        informacion.forEach(pos => {
+            pos.automoviles.forEach(auto => {
+            if(auto.patente == patente)
+            {panel6.innerHTML += `${auto.marca} Patente ${auto.patente} conductor ${pos.nombre} <br>`}
+                });
+                });
+        };
     };
